@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our 2025 Wrapped | Aya & You</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #ff6b8b;
+            --secondary: #6a11cb;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            --accent: #00d2ff;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #940000 0%, #16213e 100%);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* HEADER */
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(90deg, #6f0000 0%, #16213e 100%);
+            border-radius: 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1518568814500-bf0f8d125f46?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');
+            background-size: cover;
+            opacity: 0.2;
+            z-index: 0;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+        
+        .names {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: white;
+            margin: 20px 0;
+            display: inline-block;
+            padding: 10px 30px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+        }
+        
+        /* SCREENS */
+        .screen {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .screen:hover {
+            transform: translateY(-5px);
+        }
+        
+        .screen-title {
+            font-size: 2rem;
+            margin-bottom: 25px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .screen-title i {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            padding: 10px;
+            border-radius: 10px;
+        }
+        
+        /* IMAGE PLACEMENT AREAS */
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .photo-item {
+            border-radius: 15px;
+            overflow: hidden;
+            height: 250px;
+            position: relative;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .photo-item:hover {
+            transform: scale(1.03);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.4);
+        }
+        
+        .photo-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .photo-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .photo-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            padding: 15px;
+            font-size: 0.9rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .photo-item:hover .photo-caption {
+            opacity: 1;
+        }
+        
+        /* STATS */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .stat-box {
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .stat-box:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateY(-5px);
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+        
+        /* TIMELINE */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 40px auto;
+        }
+        
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background: linear-gradient(var(--primary), var(--secondary));
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 10px;
+        }
+        
+        .timeline-item {
+            padding: 20px 40px;
+            position: relative;
+            width: 50%;
+            margin: 30px 0;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-content {
+            background: rgba(255,255,255,0.05);
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.1);
+            position: relative;
+            backdrop-filter: blur(10px);
+        }
+        
+        .timeline-date {
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* MUSIC PLAYER */
+        .music-player {
+            background: rgba(0,0,0,0.3);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .album-cover {
+            width: 150px;
+            height: 150px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            flex-shrink: 0;
+        }
+        
+        .album-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .song-info {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .song-title {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+        
+        /* BUTTONS */
+        .btn {
+            display: inline-block;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            margin: 10px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255,107,139,0.3);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255,107,139,0.5);
+        }
+        
+        /* FOOTER */
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 40px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .heart {
+            color: var(--primary);
+            animation: heartbeat 1.5s infinite;
+            display: inline-block;
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .title { font-size: 2.5rem; }
+            .screen { padding: 25px; }
+            .timeline::after { left: 31px; }
+            .timeline-item { width: 100%; padding-left: 70px; padding-right: 25px; }
+            .timeline-item:nth-child(even) { left: 0; }
+        }
+        
+        /* SCROLL ANIMATIONS */
+        .hidden {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="title">2025 RELATIONSHIP WRAPPED</h1>
+                <p class="subtitle">A year told through us • Our story in moments</p>
+                <div class="names">Aya & Zakaria</div>
+                <p>Scroll down to relive our year together</p>
+                <div style="margin-top: 30px;">
+                    <div class="btn" onclick="startExperience()">
+                        <i class="fas fa-play-circle"></i> Start Experience
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!-- OPERA -->
+        <!-- SCREEN 1: TOP ARTIST -->
+        <section class="screen hidden">
+            <h2 class="screen-title"><i class="fas fa-heart"></i> 2025 DEBUT : 14 FEVRIER </h2>
+            <p style="font-size: 1.2rem; margin-bottom: 20px; line-height: 1.6;">
+                Aya, my most cherished person of 2025. From the moment we met at the shotaku event in Rabat, 
+                you've filled my year with unforgettable moments, laughter, and love. here you invited to the piano competition
+                on valentine's day after a long day at the MUN conference and parlement visit.
+            </p>
+            
+            <!-- PUT YOUR FAVORITE PHOTO OF HER HERE -->
+            <div style="text-align: center; margin: 30px 0;">
+                <div class="photo-item" style="max-width: 400px; margin: 0 auto; height: 400px;">
+                    <img src="image/WhatsApp Image 2025-12-14 at 00.04.17.jpeg" 
+                         alt="Your favorite photo of Aya">
+                    <div class="photo-caption">The artist of my heart</div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <div style="background: rgba(255,255,255,0.05); padding: 20px; border-radius: 15px; display: inline-block;">
+                    <h3 style="color: var(--accent); margin-bottom: 10px;"></h3>
+                    <p>• could be considered a first date, good start </p>
+                    <p>• You shared food with me for the first time</p>
+                    <p>• We had a Night walk right afterrrrr</p>
+                </div>
+            </div>
+        </section>
+                <!-- sunday -->
+
+        <!-- SCREEN 2: MOST PLAYED MOMENTS -->
+        <section class="screen hidden">
+            <h2 class="screen-title"><i class="fas fa-images"></i> The Sunday event : 6 juillet </h2>
+            <div>
+            <p style="font-size: 1.2rem; margin-bottom: 50px; text-align: center;">
+                These moments played on repeat in my mind all year long. It wasn’t planned; it was pure, serendipitous magic. We started talking and simply never stopped. Hours melted away as we shared stories, fun games, and quiet glances that spoke louder than words. I remember looking at you and realizing, with a calm and certain clarity, that I was no longer just getting to know you… I was falling for you. That day, something clicked into place in my heart, and I knew nothing would ever be the same.
+            </p>
+            </div>
+            
+            <!-- PUT YOUR 4 FAVORITE MEMORY PHOTOS HERE -->
+            <div class="photo-grid">
+                <div class="photo-item">
+                    <img src="image/dimanche (1).jpeg" 
+                         alt="Memory 1">
+                    <div class="photo-caption">That day in Rabat</div>
+                </div>
+                <div class="photo-item">
+                    <img src="image/dimanche (2).jpeg" 
+                         alt="Memory 2">
+                    <div class="photo-caption">Flormar incident</div>
+                </div>
+                <div class="photo-item">
+                    <img src="image/dimanche (3).jpeg" 
+                         alt="Memory 3">
+                    <div class="photo-caption">Premium selfies</div>
+                </div>
+                <div class="photo-item">
+                    <img src="image/dimanche.jpeg" 
+                         alt="Memory 4">
+                    <div class="photo-caption">No relation but wanted to add it</div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <p style="font-style: italic; opacity: 0.8;">
+                    "I replay these moments more than any song."
+                </p>
+            </div>
+        </section>
+
+
+
+        <!-- spain -->
+
+
+        <!-- SCREEN 2: MOST PLAYED MOMENTS -->
+        <section class="screen hidden">
+            
+            <h2 class="screen-title"><i class="fas fa-images"></i> Spanish vacation : juillet </h2>
+            <div>
+            <p style="font-size: 1.2rem; margin-bottom: 50px; text-align: center;">
+                While you were in Spain, my phone became my most treasured possession. 
+                Every ping was a piece of you a sunrise photo, a thought, a frustration, a dream.
+                 We built a world out of words and emojis, sharing our days in real-time as if we were walking side-by-side in different cities. 
+                 That constant, flowing stream of “everything” created an intimacy that transcended miles. 
+                 I fell in love with your mind and soul all over again, through paragraphs on a screen, proving that no matter where you are, you are always right here with me.
+            </p>
+            </div>
+            
+            
+            <!-- PUT YOUR 4 FAVORITE MEMORY PHOTOS HERE -->
+            <div class="photo-grid">
+                <div class="photo-item">
+                    <img src="image/spain (1).jpeg" 
+                         alt="Memory 1">
+                    <div class="photo-caption">Lapis lazuliii </div>
+                </div>
+                <div class="photo-item">
+                    <img src="image/spain (2).jpeg" 
+                         alt="Memory 2">
+                    <div class="photo-caption">SPOOKYYY and the other giftsss</div>
+                </div>
+                <div class="photo-item">
+                    <img src="image/spain (3).jpeg" 
+                         alt="Memory 3">
+                    <div class="photo-caption">Premium selfies</div>
+                </div>
+                <div class="photo-item">
+                    <img src="image/spain (4).jpeg" 
+                         alt="Memory 4">
+                    <div class="photo-caption"> great tourist picss </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <p style="font-style: italic; opacity: 0.8;">
+                    "I was checking your location on widgetable every day"
+                </p>
+            </div>
+        </section>
+
+                <!-- cinemaaa -->
+
+
+
+                <!-- SCREEN 2: MOST PLAYED MOMENTS -->
+        <section class="screen hidden">
+            <h2 class="screen-title"><i class="fas fa-images"></i> Our first date : 2 Aout </h2>
+            <p style="font-size: 1.2rem; margin-bottom: 50px; text-align: center;">
+                Sitting next to you in the dark of the cinema, the movie was just background noise. My entire world had narrowed to the space between our hands on the armrest. When our lips finally intertwined, it felt less like a question and more like a quiet, mutual promise. That was the night the “talking stage” dissolved into something real and named. We walked out of that theater not just as two people who liked each other, but as a couple.
+            </p>
+            
+            <!-- PUT YOUR 4 FAVORITE MEMORY PHOTOS HERE -->
+            <div class="photo-grid">
+                <div class="photo-item">
+                    <img src="image/cinema 5.jpeg" 
+                         alt="Memory 1">
+                    <div class="photo-caption">Nice bite miam </div>
+                </div>
+                <div class="photo-item">
+                    <img src="image/cinema (2).jpeg" 
+                         alt="Memory 2">
+                    <div class="photo-caption">Cinema date</div>
+                </div>
+                <div class="photo-item">
+                    <img src="image/cinema (3).jpeg" 
+                         alt="Memory 3">
+                    <div class="photo-caption">First kissss </div>
+                </div>
+                <div class="photo-item">
+                    <img src="image/cinema.jpeg" 
+                         alt="Memory 4">
+                    <div class="photo-caption">My first gift</div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <p style="font-style: italic; opacity: 0.8;">
+                    "You were the most delicious part of that lunch"
+                </p>
+            </div>
+        </section>
+
+                        <!-- birthdayyy -->
+
+
+
+        <section class="screen hidden">
+            <h2 class="screen-title"><i class="fas fa-heart"></i>HAPPY BIRTHDAY : 9 SEPTEMBRE </h2>
+            <p style="font-size: 1.2rem; margin-bottom: 20px; line-height: 1.6;">
+                Aya, my most cherished person you wanted a long message for your birthday, so here it is.
+
+            </p>
+            
+            <!-- PUT YOUR FAVORITE PHOTO OF HER HERE -->
+            <div style="text-align: center; margin: 30px 0;">
+                <div class="photo-item" style="max-width: 400px; margin: 0 auto; height: 400px;">
+                    <img src="image/birthday.jpeg" 
+                         alt="Your favorite photo of Aya">
+                    <div class="photo-caption">The artist of my heart</div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <div style="background: rgba(255,255,255,0.05); padding: 20px; border-radius: 15px; display: inline-block;">
+                    <h3 style="color: var(--accent); margin-bottom: 10px;"></h3>
+                    <p> Happy Birthday to the girl who lights up every room, every thought, and every corner of my heart. Today isn't just about celebrating the day you were born,it's about celebrating the incredible person you've become and the profound joy you bring into this world, and especially into my life.
+
+I look at you and I see more than just beauty. I see strength, kindness, a laugh that feels like sunshine, and a soul so beautiful it inspires me to be a better man. From our very first meeting in Rabat in your black kimono with pink roses to every single moment since, you have painted my world with colors I never knew existed.
+
+Thank you for being my confidant, my adventure partner, my loud lover, my comfort, and my greatest love. I am so endlessly proud to be yours, and I fall for you more with each passing day.
+
+My wish for you today is simple: that you feel as cherished, celebrated, and loved as you truly are. May this year bring you endless joy, dreams fulfilled, and moments that take your breath away. I will spend every day of it making sure you know how adored you are.
+
+You are my greatest gift. Happy Birthday, my love. </p>
+                    
+                </div>
+            </div>
+        </section>
+
+                        <!-- casaaa -->
+
+
+        <!-- SCREEN 2: MOST PLAYED MOMENTS -->
+        <section class="screen hidden">
+            <h2 class="screen-title"><i class="fas fa-images"></i> The CASA DATE : 11 OCTOBRE </h2>
+            <p style="font-size: 1.2rem; margin-bottom: 50px; text-align: center;">
+                Our little improvised date that i loveee we had a lot of things off our bucket list on this one, and i had to face my fears for the love of my lifeee. you were so proud of me that day for riding that snake and i felt so happy to see you happy.
+                I took you the ice cream i promised you and we had a great time walking around casa and just being with each other.You had your first hickey from me that day hehe.
+            </p>
+            
+            <!-- PUT YOUR 4 FAVORITE MEMORY PHOTOS HERE -->
+            <div class="photo-grid">
+                <div class="photo-item">
+                    <img src="image/casa 6.jpeg" 
+                         alt="Memory 1">
+                    <div class="photo-caption">Wanted a pic of an attraction</div>
+                </div>
+                <div class="photo-item">
+                    <img src="image/casa (2).jpeg" 
+                         alt="Memory 2">
+                    <div class="photo-caption">Encore des selfiesss</div>
+                </div>
+                <div class="photo-item">
+                    <img src="image/casa (3).jpeg" 
+                         alt="Memory 3">
+                    <div class="photo-caption">Me with your cap </div>
+                </div>
+                <div class="photo-item">
+                    <img src="image/casa (4).jpeg" 
+                         alt="Memory 4">
+                    <div class="photo-caption">Me leading the wayyy</div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <p style="font-style: italic; opacity: 0.8;">
+                    "I really enjoyed the Taxi ride with you if you know what i mean hehe"
+                </p>
+            </div>
+        </section>
+
+        <!-- MUN -->
+
+
+        <!-- SCREEN 2: MOST PLAYED MOMENTS -->
+        <section class="screen hidden">
+            <h2 class="screen-title"><i class="fas fa-images"></i> The MUN : 28-30 Novembre </h2>
+            <p style="font-size: 1.2rem; margin-bottom: 50px; text-align: center;">
+                The MUN event was where our connection deepened into profound intimacy. it's the first time you see me in a professional setting and you were so proud of me that day.
+                You were there supporting me,and sharing those quiet moments that meant the world to me. we really gave it our all in kissing each other the whole weekend. wherever we were, whenever we could. 
+                The luck we had so as to have a room together for the whole night was a blessing i will never forget.Waking up together, Kissing good morning, You in my hoodie, changing together, it's a dream i never want to end.
+            </p>
+            
+            <!-- PUT YOUR 4 FAVORITE MEMORY PHOTOS HERE -->
+            <div class="photo-grid">
+                <div class="photo-item">
+                    <img src="image/nov (2).jpeg" 
+                         alt="Memory 1">
+                    <div class="photo-caption">You in my hoodieee</div>
+                </div>
+                <div class="photo-item">
+                    <img src="image/nov (3).jpeg" 
+                         alt="Memory 2">
+                    <div class="photo-caption">On our wayyy</div>
+                </div>
+                <div class="photo-item">
+                    <img src="image/nov (4).jpeg" 
+                         alt="Memory 3">
+                    <div class="photo-caption">SOOOO CUTEEEE</div>
+                </div>
+                <div class="photo-item">
+                    <img src="image/nov (1).jpeg" 
+                         alt="Memory 4">
+                    <div class="photo-caption">PROUD OF MY BABYYY</div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <p style="font-style: italic; opacity: 0.8;">
+                    "La delegation de la France ADORE la delegation du Canada."
+                </p>
+            </div>
+        </section>
+
+
+        
+        
+        <!-- SCREEN 3: RELATIONSHIP STATS -->
+        <section class="screen hidden">
+            <h2 class="screen-title"><i class="fas fa-chart-line"></i> Our Relationship by the Numbers</h2>
+            
+            <div class="stats-container">
+                <!-- CUSTOMIZE THESE STATS -->
+                <div class="stat-box">
+                    <div class="stat-number">∞</div>
+                    <div class="stat-label">Moments I'd Relive</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Of My Heart You Have</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Thinking of You</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">1</div>
+                    <div class="stat-label">Future Together</div>
+                </div>
+            </div>
+            
+            <!-- ADD MORE PERSONALIZED STATS HERE -->
+            <div style="background: rgba(255,255,255,0.05); padding: 25px; border-radius: 15px; margin-top: 30px;">
+                <h3 style="color: var(--accent); margin-bottom: 15px;">Personal Stats</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px;">
+                    <div>
+                        <p><i class="fas fa-kiss-wink-heart" style="color: var(--primary);"></i> <strong>Kisses:</strong> Countless & unforgettable</p>
+                        <p><i class="fas fa-laugh-beam" style="color: var(--primary);"></i> <strong>Laughs:</strong> More than I can count</p>
+                    </div>
+                    <div>
+                        <p><i class="fas fa-music" style="color: var(--primary);"></i> <strong>Songs Sang:</strong> So far so fake , The phantom of the opera</p>
+                        <p><i class="fas fa-shoe-prints" style="color: var(--primary);"></i> <strong>Shoelaces Tied:</strong> 2 (but remembered forever)</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- SCREEN 4: TIMELINE -->
+        <section class="screen hidden">
+            <h2 class="screen-title"><i class="fas fa-history"></i> Our 2025 Timeline</h2>
+            
+            <div class="timeline">
+                <!-- ADD YOUR OWN TIMELINE EVENTS HERE -->
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date"><i class="fas fa-calendar-day"></i> December 2024</div>
+                        <p>The shotaku event in Rabat. I put the Black kimono on you . You tying my shoelaces.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date"><i class="fas fa-calendar-day"></i> February 2025</div>
+                        <p>Us casually having a date on valentine's day. My first MUN.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date"><i class="fas fa-calendar-day"></i> July 2025</div>
+                        <p> The day we fell for eachother. non-oficially dating atp. </p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date"><i class="fas fa-calendar-day"></i> August 2025</div>
+                        <p>Our first official date. The day we actually started dating. Our first kiss, the first of many... </p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date"><i class="fas fa-calendar-day"></i> December 2025</div>
+                        <p>Here and now. Planning our future, writing this for you.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- SCREEN 5: OUR SOUNDTRACK -->
+        <section class="screen hidden">
+            <h2 class="screen-title"><i class="fas fa-music"></i> Our 2025 Soundtrack</h2>
+            
+            <div class="music-player">
+                <div class="album-cover">
+                    <img src="https://cdn-images.dzcdn.net/images/cover/c0279868c89f76e390fdcfb01e0019aa/0x1900-000000-80-0-0.jpg" 
+                         alt="Album Cover">
+                </div>
+                <div class="song-info">
+                    <h3 class="song-title">Our Song</h3>
+                    <p style="margin-bottom: 15px; opacity: 0.9;">
+                        <!-- PUT YOUR SONG TITLE HERE -->
+                        <strong>Track:</strong> "Loser Baby" from Hazbin Hotel<br>
+                        <!-- PUT WHY IT'S SPECIAL -->
+                        <strong>Why:</strong> The first song we ever sang together
+                    </p>
+                    <div style="margin-top: 20px;">
+                        <a href="https://open.spotify.com/track/6zJjw0iXY0aMBEUyCG1NsA?si=0102c8cb4acc417b" target="_blank" class="btn">
+                            <i class="fab fa-spotify"></i> Listen on Spotify
+                        </a>
+                        
+                    </div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 30px;">
+                <h3 style="color: var(--accent); margin-bottom: 15px;">Other Tracks on Our Playlist</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px;">
+                    <div style="background: rgba(255,255,255,0.05); padding: 15px; border-radius: 10px;">
+                        <p><i class="fas fa-play-circle" style="color: var(--primary);"></i> <a style="color: #fff; text-decoration: none;  "href="https://open.spotify.com/track/64F1Z2LAsf04V346A75hi1?si=cd7af6bc97fd44c5">So far so fake</a></p>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.05); padding: 15px; border-radius: 10px;">
+                        <p><i class="fas fa-play-circle" style="color: var(--primary);"></i> <a style="color: #fff; text-decoration: none;  "href="https://open.spotify.com/track/3oPiyTWNUPODOXfXMSXwB2?si=21098d58993d4852">The phantom of the opera</a></p>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+        
+        <!-- SCREEN 6: THE FUTURE -->
+        <section class="screen hidden" style="text-align: center;">
+            <h2 class="screen-title"><i class="fas fa-rocket"></i> Coming in 2026</h2>
+            
+            <div style="max-width: 700px; margin: 0 auto;">
+                <!-- PUT A PHOTO OF YOU TWO TOGETHER HERE -->
+                <div class="photo-item" style="height: 300px; margin: 30px auto;">
+                    <img src="image/cinema (1).jpeg" 
+                         alt="You two together">
+                    <div class="photo-caption">Our next chapter starts here</div>
+                </div>
+                
+                <div style="background: linear-gradient(90deg, rgba(255,107,139,0.1), rgba(106,17,203,0.1)); 
+                            padding: 30px; border-radius: 20px; margin: 40px 0;">
+                    <h3 style="color: var(--accent); font-size: 1.8rem; margin-bottom: 20px;">
+                        Next Year's Preview
+                    </h3>
+                    <p style="font-size: 1.2rem; line-height: 1.6; margin-bottom: 20px;">
+                        More adventures. More growth. More Kisses. More "I love you"s. 
+                        More building our world together.
+                    </p>
+                    <div style="font-size: 1.5rem; color: var(--primary); margin: 25px 0;">
+                        <i class="fas fa-heart heart"></i> 
+                        Forever with you 
+                        <i class="fas fa-heart heart"></i>
+                    </div>
+                </div>
+                
+                <!-- HIDDEN MESSAGE (Reveal on click) -->
+                <div style="margin-top: 40px;">
+                    <button class="btn" onclick="revealMessage()">
+                        <i class="fas fa-lock"></i> Click for a Secret Message
+                    </button>
+                    <div id="secretMessage" style="display: none; margin-top: 30px; padding: 25px; 
+                                                  background: rgba(255,255,255,0.05); border-radius: 15px;">
+                        <h3 style="color: var(--accent); margin-bottom: 15px;">To My Aya,</h3>
+                        <p style="line-height: 1.6;">
+                            This year with you has been the most beautiful chapter of my life. 
+                            From that first day in Rabat to this moment right now, every second with you 
+                            has been a gift. I can't wait to write the rest of our story together. 
+                            I love you more than words could ever say.
+                        </p>
+                        <p style="margin-top: 20px; font-weight: 600; color: var(--primary);">
+                            Forever yours,<br>
+                            Zakaria
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- FOOTER -->
+        <footer class="footer">
+            <div style="font-size: 1.2rem; margin-bottom: 20px;">
+                Made with <i class="fas fa-heart heart"></i> for Aya
+            </div>
+            <p style="opacity: 0.7; margin-bottom: 30px;">
+                Our story continues... Scroll up to relive it again.
+            </p>
+            <div>
+                
+                <button class="btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                    <i class="fas fa-redo"></i> Start Over
+                </button>
+            </div>
+            <p style="margin-top: 40px; opacity: 0.5; font-size: 0.9rem;">
+                © 2025 • Our Love Story • Always Growing
+            </p>
+        </footer>
+    </div>
+    
+    <script>
+        // Scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                }
+            });
+        });
+        
+        const hiddenElements = document.querySelectorAll('.hidden');
+        hiddenElements.forEach((el) => observer.observe(el));
+        
+        // Interactive functions
+        function startExperience() {
+            document.querySelectorAll('.screen')[0].scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        }
+        
+        function revealMessage() {
+            const message = document.getElementById('secretMessage');
+            message.style.display = 'block';
+            message.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        
+        function shareExperience() {
+            alert('Share this link with Aya: ' + window.location.href + '\n\nOr send her the file directly!');
+        }
+        
+        // Start with first screen visible
+        window.addEventListener('load', () => {
+            document.querySelectorAll('.screen')[0].classList.add('show');
+        });
+    </script>
+</body>
+</html>
